@@ -1,0 +1,28 @@
+{
+  "name": "learn-react",
+  "version": "1.0.0",
+  "description": "",
+  "homepage": "https://github.com/VJYK/grind-react#readme",
+  "bugs": {
+    "url": "https://github.com/VJYK/grind-react/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/VJYK/grind-react.git"
+  },
+  "license": "ISC",
+  "author": "",
+  "type": "commonjs",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "parcel index.html",
+    "build":"parcel build index.html"
+  },
+  "devDependencies": {
+    "parcel": "^2.16.3"
+  },
+  "dependencies": {
+    "react": "^19.2.3",
+    "react-dom": "^19.2.3"
+  }
+}

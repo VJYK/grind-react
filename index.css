@@ -1,0 +1,74 @@
+.header{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: lightblue;
+}
+
+.logo-container{
+    padding: 10px 20px;
+}
+.logo-container img{
+    height: 50px;
+    width: auto;
+    border-radius: 50%;
+}
+.nav-items{
+    display: flex;
+    text-decoration: none;
+    list-style: none;
+    gap: 20px;
+    padding: 10px 20px;
+}
+
+.nav-items li a{
+    text-decoration: none;
+    color: black;
+    font-weight: bold;
+}
+
+.body-container{
+    padding: 20px;;
+}
+.search-bar{
+    display: flex;
+    margin-bottom: 20px;
+    width: 50%;
+    justify-content: center
+}
+
+.search-box{
+    flex: 1;
+    padding: 10px;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 20px 0 0 20px;
+
+}
+
+.search-bar .search-btn{
+    border-left: none;
+    border-radius: 0px 20px 20px 0px;
+    border: 1px solid #ccc;
+    cursor: pointer;
+}
+
+.body-container .restaurant-list{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.restaurant-list .restaurant-image{
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+.restaurant-list .restaurant-card{
+    border: 1px solid black;
+    border-radius: 10px;
+    width: 200px;
+    padding: 10px;
+    box-shadow: 2px 2px 5px rgba(0,0,0,0.1);
+}
