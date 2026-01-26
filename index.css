@@ -72,3 +72,18 @@
     padding: 10px;
     box-shadow: 2px 2px 5px rgba(0,0,0,0.1);
 }
+
+.shimmer-wrapper{
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.shimmer-card{
+    width: 200px;
+    height: 250px;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+}

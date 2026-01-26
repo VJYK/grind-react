@@ -1,0 +1,1 @@
+export const BASE_URL = "https://namastedev.com/api/v1";
