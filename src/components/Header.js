@@ -1,5 +1,6 @@
 import {LOGO_URL} from "../utils/constant";
 import {useState} from "react";
+import {Link} from "react-router-dom";
 const Header =()=>{
     const [btnName,setBtnName]= useState("Login");
     return (
@@ -9,9 +10,9 @@ const Header =()=>{
         </div>
         <div className="nav-menu">
           <ul className="nav-items">
-            <li><a href="#"> Home</a></li>
-            <li><a href="#about"> About</a></li>
-            <li><a href="#cart">Cart</a></li>
+            <li><Link to="/"> Home</Link></li>
+            <li><Link to="/about"> About</Link></li>
+            <li><Link to="/cart">Cart</Link></li>
             <li><button type="button" onClick={()=>btnName=='Login'?setBtnName('Logout'):setBtnName('Login')}>{btnName}</button></li>
           </ul>
         </div>
