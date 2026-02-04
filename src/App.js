@@ -1,15 +1,13 @@
 // const heading = document.createElement('h1');
 // heading.innerHTML ="Hello, World!";
 // document.getElementById('root').appendChild(heading);
-import React from "react";
+import React, { lazy,Suspense } from "react";
 import ReactDOM from "react-dom/client";
 import Header from "./components/Header";
-import Body from "./components/Body";
 import { createBrowserRouter,Outlet,RouterProvider } from "react-router-dom";
 import About from "./components/About";
 import Contant from "./components/Contact";
 import RestaurentDetail from "./components/RestaurentDetail";
-
 
 const AppLayout = () => {
   return (
@@ -19,7 +17,8 @@ const AppLayout = () => {
     </>
   );
 }
-
+const Instamart = lazy(() => import("./components/Instamart"));
+const Body = lazy(() => import("./components/Body"));
 const appRoute = createBrowserRouter([
   {
     path: "/",
@@ -27,7 +26,7 @@ const appRoute = createBrowserRouter([
     children:[
       {
         path:'/',
-        element:<Body/>,
+        element:<Suspense fallback={<h1>Loading....</h1>}><Body/></Suspense>,
         errorElement:<h1>404 Not Found</h1>
       },
       {
@@ -41,7 +40,11 @@ const appRoute = createBrowserRouter([
         errorElement:<h1>404 Not Found</h1>
       },
       {
-        path:'/restaurant/:resId',
+        path:'/instamart',
+        element:<Suspense fallback={<h1>Loading...</h1>}><Instamart/></Suspense>
+      },
+      {
+        path:'/restaurent/:resId',
         element:<RestaurentDetail/>
       }
     ],

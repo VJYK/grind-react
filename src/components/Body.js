@@ -1,7 +1,9 @@
+import { Link } from "react-router-dom";
 import { BASE_URL } from "../utils/baseurl";
 import RestaurentCard from "./RestaurentCard";
 import Shimmer from "./Shimmer";
 import { useState, useEffect } from "react";
+import useOnlines from "../utils/useOnline";
 
 const Body = () => {
   const [restaurentList, setRestaurentList] = useState([]);
@@ -9,6 +11,10 @@ const Body = () => {
   useEffect(() => {
     fetchData();
   }, []);
+  const isOnline = useOnlines();
+  if(!isOnline){
+    return <h1>🔴 Please check your internet connection!! You are offline</h1>
+  }
 
   const fetchData = async () => {
     const data = await fetch(`${BASE_URL}/listRestaurants`);
@@ -17,6 +23,7 @@ const Body = () => {
       json?.data?.data?.cards[1]?.card?.card?.gridElements?.infoWithStyle
         ?.restaurants
     );
+    console.log(restaurentList)
   };
 
   if (restaurentList.length === 0) {
@@ -65,7 +72,7 @@ const Body = () => {
         </div>
         <div className="restaurant-list">
           {restaurentList.map((restaurent, index) => (
-            <RestaurentCard key={index} restaurent={restaurent} />
+           <Link key={restaurent.info.id} to={'restaurent/'+restaurent.info.id}> <RestaurentCard restaurent={restaurent} /></Link>
           ))}
         </div>
       
